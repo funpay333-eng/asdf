@@ -1,0 +1,68 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+double add(double a, double b) { return a + b; }
+double subtract(double a, double b) { return a - b; }
+double multiply(double a, double b) { return a * b; }
+
+double divide(double a, double b) {
+    if (b == 0) {
+        cout << "Ошибка: деление на ноль!" << endl;
+        return 0;
+    }
+    return a / b;
+}
+
+int modulo(int a, int b) {
+    if (b == 0) {
+        cout << "Ошибка: деление на ноль!" << endl;
+        return 0;
+    }
+    return a % b;
+}
+
+double power(double a, double b) {
+    return pow(a, b);
+}
+
+int main() {
+    double a, b;
+    char op;
+    
+    cout << "Калькулятор (+, -, *, /, %, ^)" << endl;
+    cout << "Введите первое число: ";
+    cin >> a;
+    cout << "Операция: ";
+    cin >> op;
+    cout << "Введите второе число: ";
+    cin >> b;
+    
+    switch(op) {
+        case '+': 
+            cout << "Результат: " << add(a, b) << endl; 
+            break;
+        case '-': 
+            cout << "Результат: " << subtract(a, b) << endl; 
+            break;
+        case '*': 
+            cout << "Результат: " << multiply(a, b) << endl; 
+            break;
+        case '/': 
+            cout << "Результат: " << divide(a, b) << endl; 
+            break;
+        case '%': 
+            if (a == (int)a && b == (int)b)
+                cout << "Результат: " << modulo((int)a, (int)b) << endl;
+            else
+                cout << "Ошибка: оператор % требует целые числа!" << endl;
+            break;
+        case '^': 
+            cout << "Результат: " << power(a, b) << endl; 
+            break;
+        default: 
+            cout << "Неверная операция!" << endl;
+    }
+    
+    return 0;
+}
